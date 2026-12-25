@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Painel personalizável e leve para o LCD do Kraken, com monitoramento em tempo real pelo NZXT CAM.">
+<title>Kraken Signature</title>
+<script>if(new URLSearchParams(location.search).get('kraken')==='1')document.documentElement.classList.add('device')</script>
+<style>
+@font-face{font-family:Signature;src:url('./signature.ttf') format('truetype');font-display:swap}
+@font-face{font-family:SignatureClassic;src:url('./signature-classic.ttf') format('truetype');font-display:swap}
+@font-face{font-family:SignatureItalic;src:url('./signature-italic.ttf') format('truetype');font-display:swap}
+@font-face{font-family:SignatureFuturistic;src:url('./signature-futuristic.ttf') format('truetype');font-display:swap;font-style:italic;font-weight:400}
+@font-face{font-family:SignatureSport;src:url('./signature-sport.ttf') format('truetype');font-display:swap;font-style:italic;font-weight:700}
+@font-face{font-family:SignatureExecutive;src:url('./signature-executive.ttf') format('truetype');font-display:swap;font-style:italic;font-weight:400}
+@font-face{font-family:SignatureTech;src:url('./signature-tech.ttf') format('truetype');font-display:swap;font-weight:700}
+@font-face{font-family:SignatureSportBold;src:url('./signature-sport-bold.ttf') format('truetype');font-display:swap;font-weight:700;font-style:italic}
+@font-face{font-family:SignatureMinimal;src:url('./signature-minimal.ttf') format('truetype');font-display:swap;font-weight:400}
+:root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#101113;color:#f5f5f5}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}
+.device,.device body{background:#000;width:100%;height:100%;overflow:hidden}
+.device .config{display:none}.device .dial-wrap{position:fixed;inset:0;width:100%;height:100%;display:grid;place-items:center;padding:0;background:#000;border:0;border-radius:0}
+.device #dial{width:100vmin;height:100vmin;max-width:none;max-height:none}
+.device .preview-note{display:none}
+.shell{max-width:1100px;margin:0 auto;padding:36px 28px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
+h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1.3px;margin:0 0 5px;font-weight:700}
+p{margin:0;color:#a3a6ac;line-height:1.5}.version{font-size:13px;color:#bfc1c5;border:1px solid #34363a;padding:7px 10px;border-radius:6px;white-space:nowrap}
+.workspace{display:grid;grid-template-columns:minmax(320px,1.15fr) minmax(300px,.85fr);gap:24px;align-items:start}
+.dial-wrap{background:#08090a;border:1px solid #292b2e;border-radius:18px;display:flex;flex-direction:column;align-items:center;padding:24px;position:relative}
+#dial{max-width:510px;width:100%;height:auto;display:block;flex-shrink:0}
+.preview-note{font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;color:#bcbfc5;margin-top:16px;text-align:center}
+.preview-dot{width:7px;height:7px;border-radius:100%;background:#c5a55e;flex-shrink:0}
+.panel{padding:23px;border-radius:18px;border:1px solid #303236;background:#191a1d}
+h2{font-size:20px;margin:0 0 18px;letter-spacing:-.35px}label{display:block;color:#d8d9dd;font-size:14px;font-weight:600;margin:15px 0 7px}
+input,select{border:1px solid #45474b;background:#101113;color:#fff;border-radius:8px;width:100%;padding:12px 13px;outline:none}input:focus,select:focus{border-color:#fafafa;box-shadow:0 0 0 2px #ffffff15}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tiny{font-size:13px;margin-top:6px}.rule{border:0;border-top:1px solid #323438;margin:23px 0 18px}
+.save{border:0;border-radius:8px;width:100%;background:#f2f3f5;color:#111;font-weight:700;padding:13px;margin-top:18px;cursor:pointer}.save:hover{background:#fff}.save:focus-visible{outline:2px solid #999;outline-offset:3px}
+#feedback{min-height:21px;font-size:13px;margin-top:9px;color:#d3d5d9}.status{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;margin:4px 0 10px;color:#b7b9be}
+.status strong{font-size:13px;font-weight:600;text-align:right}.status .live{color:#a8dfb5}.status .pending{color:#d9c68d}
+details{color:#b4b7bd;font-size:13px}summary{cursor:pointer;color:#d3d6da}pre{white-space:pre-wrap;word-break:break-word;font-family:monospace;line-height:1.4;background:#0e0f11;padding:12px;border-radius:7px;max-height:160px;overflow:auto}
+.slider{width:100%;padding:0;accent-color:#fff}.control-label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.dashboard-title{font-size:14px;color:#a7aab0;letter-spacing:.5px}.signature{font-family:Signature,'Segoe Script',cursive;fill:#fff}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.shell{padding:24px 15px}.dial-wrap{padding:15px}.panel{padding:20px}header{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){.signature{fill:#fff!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="config"><div><h1>Kraken Signature</h1><p>Seu hardware, sua assinatura.</p></div><span class="version">V1.5</span></header>
+<div class="workspace">
+<section class="dial-wrap" aria-label="Display circular Kraken">
+<svg id="dial" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monitoramento de CPU, GPU, RAM e líquido">
+<defs><linearGradient id="shine" x1="-100%" x2="0%">
+<stop offset="0" stop-color="#d6d6d6"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d6d6d6"/>
+<animate attributeName="x1" values="-100%; 100%; 100%" keyTimes="0; .42; 1" dur="5s" repeatCount="indefinite"/>
+<animate attributeName="x2" values="0%; 210%; 210%" keyTimes="0; .42; 1" dur="5s" repeatCount="indefinite"/>
+</linearGradient></defs>
+<circle cx="180" cy="180" r="179" fill="#000"/>
+<text id="signature" x="180" y="67" font-size="37" text-anchor="middle" font-family="cursive" font-style="italic" fill="url(#shine)">Signature</text>
+<g font-family="Arial, Helvetica, sans-serif" fill="#fff" text-anchor="middle">
+<text x="112" y="109" font-size="13" letter-spacing="2.3" font-weight="600">CPU</text>
+<text x="248" y="109" font-size="13" letter-spacing="2.3" font-weight="600">GPU</text>
+<text id="cpuTemp" x="115" y="160" font-size="48" font-weight="600">—</text>
+<text id="gpuTemp" x="245" y="160" font-size="48" font-weight="600">—</text>
+<text id="cpuModel" x="112" y="184" font-size="11.5" font-weight="600" textLength="115" lengthAdjust="spacingAndGlyphs">RYZEN 7 9800X3D</text>
+<text id="gpuModel" x="248" y="184" font-size="11.5" font-weight="600" textLength="115" lengthAdjust="spacingAndGlyphs">GEFORCE RTX 5080</text>
+<rect x="67" y="199" width="90" height="5" rx="2.5" fill="#323232"/>
+<rect x="203" y="199" width="90" height="5" rx="2.5" fill="#323232"/>
+<rect id="cpuLoadBar" x="67" y="199" width="0" height="5" rx="2.5" fill="#fff"/>
+<rect id="gpuLoadBar" x="203" y="199" width="0" height="5" rx="2.5" fill="#fff"/>
+<text id="cpuLoad" x="112" y="234" font-size="26" font-weight="600">—</text>
+<text id="gpuLoad" x="248" y="234" font-size="26" font-weight="600">—</text>
+<path d="M180 106 V238 M77 251 H283" stroke="#363636"/>
+<text x="118" y="273" font-size="12" letter-spacing="2" fill="#b2b2b2">RAM</text>
+<text x="242" y="273" font-size="12" letter-spacing="2" fill="#b2b2b2">LIQUID</text>
+<text id="ram" x="118" y="300" font-size="21" font-weight="600">—</text>
+<text id="liquid" x="242" y="300" font-size="25" font-weight="600">—</text>
+</g>
+<g id="cpuThermometer" transform="translate(50 112)">
+  <path id="cpuThermOutline" d="M-4 30 V5 A4 4 0 0 1 4 5 V30 A9 9 0 1 1 -4 30Z" fill="#171717" stroke="#777" stroke-width="1.7"/>
+  <rect id="cpuThermFill" x="-2.5" y="35" width="5" height="0" rx="2.5" fill="#fff"/>
+  <circle id="cpuThermBulb" cy="38" r="5.5" fill="#363636"/>
+  <path d="M7 9 H11 M7 18 H10 M7 27 H11" stroke="#777" stroke-width="1.3"/>
+</g>
+<g id="gpuThermometer" transform="translate(308 112)">
+  <path id="gpuThermOutline" d="M-4 30 V5 A4 4 0 0 1 4 5 V30 A9 9 0 1 1 -4 30Z" fill="#171717" stroke="#777" stroke-width="1.7"/>
+  <rect id="gpuThermFill" x="-2.5" y="35" width="5" height="0" rx="2.5" fill="#fff"/>
+  <circle id="gpuThermBulb" cy="38" r="5.5" fill="#363636"/>
+  <path d="M-7 9 H-11 M-7 18 H-10 M-7 27 H-11" stroke="#777" stroke-width="1.3"/>
+</g>
+</svg>
+<div class="preview-note"><span class="preview-dot" id="previewDot"></span><span id="previewLabel">Prévia · dados simulados</span></div>
+</section>
+<section class="panel config">
+<h2>Personalização</h2>
+<form id="settings">
+<label for="name">Assinatura</label><input id="name" maxlength="24" placeholder="Digite seu nome" autocomplete="off">
+<label for="signatureStyle">Fonte da assinatura</label><select id="signatureStyle"><optgroup label="Novos estilos"><option value="elegant">Assinatura elegante</option><option value="executive">Executiva</option><option value="tech">Tecnológica</option><option value="sportBold">Esportiva Bold</option><option value="minimal">Minimalista</option></optgroup><optgroup label="Estilos anteriores"><option value="prototype">Assinatura</option><option value="futuristic">Futurista</option><option value="italic">Premium</option><option value="sport">Esportiva</option><option value="classic">Caligrafia clássica</option><option value="handwritten">Manuscrita (V1.0)</option></optgroup></select>
+<label for="cpuName">Processador</label><input id="cpuName" maxlength="25" value="RYZEN 7 9800X3D">
+<label for="gpuName">Placa de vídeo</label><input id="gpuName" maxlength="25" value="GEFORCE RTX 5080">
+<label for="ramCapacity">Capacidade da RAM (GB)</label><input id="ramCapacity" type="number" min="1" max="2048" step="1" placeholder="Automático (CAM)">
+<p class="tiny">Deixe vazio para usar a capacidade reportada pelo CAM. A RAM utilizada continua sendo medida em tempo real.</p>
+<div class="columns"><div><label for="cpuLimit">Alerta CPU (°C)</label><input id="cpuLimit" type="number" min="40" max="100" step="1" value="85"></div><div><label for="gpuLimit">Alerta GPU (°C)</label><input id="gpuLimit" type="number" min="40" max="100" step="1" value="85"></div></div>
+<p class="tiny">Limites visuais; não alteram a refrigeração do computador.</p>
+<button class="save" type="submit">Salvar no Kraken</button>
+<div id="feedback" aria-live="polite"></div>
+</form>
+<hr class="rule">
+<div class="status"><span>Dados do CAM</span><strong class="pending" id="connection">Aguardando conexão</strong></div>
+<p class="tiny">No CAM, as alterações são compartilhadas com o display. Os valores reais ficam no seu computador. Nesta prévia, sem conexão, os valores são simulados.</p>
+<details style="margin-top:16px"><summary>Diagnóstico local</summary><pre id="diagnostic">Nenhum pacote de monitoramento recebido.</pre></details>
+</section>
+</div>
+</main>
+<script src="./monitor.js?v=1.5"></script>
+</body>
+</html>
