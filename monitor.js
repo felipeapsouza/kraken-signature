@@ -87,7 +87,7 @@
    const width=el.getComputedTextLength();
    if(width>114)el.setAttribute('font-size',String(Math.floor(13*114/width*10)/10));
  }
- const motion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+ // Signature animations are controlled only by the explicit Kraken preference.
  let animationTimer=0, animationFrame=0, lastEffect='', animationKey='';
  const signature=$('signature');
  function resetSignature(){
@@ -104,7 +104,7 @@
  }
  function animateSignature(){
    resetSignature();
-   if(!settings.animationEnabled||motion?.matches)return;
+   if(!settings.animationEnabled)return;
    const selected=settings.animationEffect;
    const choices=Object.keys(effects).filter(e=>e!==lastEffect);
    const effect=selected==='random'?choices[Math.floor(Math.random()*choices.length)]:selected;
@@ -144,22 +144,19 @@
    animationFrame=requestAnimationFrame(step);
  }
  function scheduleAnimation(force=false){
-   const key=[settings.animationEnabled,settings.animationEffect,settings.animationInterval,settings.animationDuration,Boolean(motion?.matches)].join('|');
+   const key=[settings.animationEnabled,settings.animationEffect,settings.animationInterval,settings.animationDuration].join('|');
    if(!force&&key===animationKey)return;
    animationKey=key;
    clearTimeout(animationTimer);animationTimer=0;resetSignature();
    if(!settings.animationEnabled){animationStatus('Animação desativada.');return}
-   if(motion?.matches){animationStatus('Animação pausada pela preferência de movimento reduzido.');return}
    function cycle(){animateSignature();animationTimer=setTimeout(cycle,settings.animationInterval*1000)}
    cycle();
  }
  function updateAnimationControls(){
    if(device)return;
    for(const id of ['animationEffect','animationInterval','animationDuration'])$(id).disabled=!settings.animationEnabled;
-   $('testAnimation').disabled=!settings.animationEnabled||Boolean(motion?.matches);
+   $('testAnimation').disabled=!settings.animationEnabled;
  }
- if(motion?.addEventListener)motion.addEventListener('change',()=>{scheduleAnimation();updateAnimationControls()});
- else if(motion?.addListener)motion.addListener(()=>{scheduleAnimation();updateAnimationControls()});
  function applySettings(next,forceAnimation=false){
    const changed=['name','cpuName','gpuName','signatureStyle'].some(k=>settings[k]!==next[k]);
    const signatureChanged=['name','signatureStyle'].some(k=>settings[k]!==next[k]);
