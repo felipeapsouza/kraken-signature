@@ -41,29 +41,53 @@ details{color:#b4b7bd;font-size:13px}summary{cursor:pointer;color:#d3d6da}pre{wh
 .slider{width:100%;padding:0;accent-color:#fff}.control-label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
 .dashboard-title{font-size:14px;color:#a7aab0;letter-spacing:.5px}.signature{font-family:Signature,'Segoe Script',cursive;fill:#fff}
 @media(max-width:760px){.workspace{grid-template-columns:1fr}.shell{padding:24px 15px}.dial-wrap{padding:15px}.panel{padding:20px}header{margin-bottom:20px}}
-@media(prefers-reduced-motion:reduce){.signature{fill:#fff!important}}
+
+.device .simulation{display:none}
+.section-title{font-size:16px;margin:0 0 12px;font-weight:700;letter-spacing:-.2px}
+.toggle{display:flex;align-items:center;gap:9px;margin:8px 0 12px;cursor:pointer}
+.toggle input{width:18px;height:18px;flex:none;accent-color:#fff;margin:0}
+.secondary{border:1px solid #484a4e;border-radius:8px;background:#232427;color:#f0f0f0;font-size:13px;font-weight:600;padding:10px 12px;cursor:pointer;margin-top:12px;width:100%}
+.secondary:hover{background:#303236}
+.secondary:focus-visible{outline:2px solid #999;outline-offset:3px}
+button:disabled,select:disabled,input:disabled{opacity:.45;cursor:not-allowed}
+.thermal-grid{display:grid;grid-template-columns:53px repeat(3,minmax(0,1fr));gap:7px;align-items:center;margin-top:14px}
+.thermal-grid label{font-size:12px;margin:0}
+.thermal-grid input{min-width:0;padding:9px 6px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.thermal-grid .head{text-align:center;font-size:11px;font-weight:600;white-space:nowrap}
+.thermal-grid .yellow{color:#facc15}.thermal-grid .orange{color:#fb923c}.thermal-grid .red{color:#ff6262}
+.thermal-grid input:invalid{border-color:#ff6262}
+.thermal-grid .rowname{font-size:12px;font-weight:700}
+#thermalError{font-size:12px;color:#ff9696;margin-top:7px}
+#thermalError:empty{display:none}
+.simulation{width:100%;margin:16px 0 0;padding-top:12px;border-top:1px solid #222}
+.simulation label{display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px;font-size:12px}
+.simulation input{padding:0;accent-color:#fff}
+.simulation[hidden]{display:none}
+#cpuTemp,#gpuTemp,#liquid,#cpuThermOutline,#gpuThermOutline,#cpuThermFill,#gpuThermFill,#cpuThermBulb,#gpuThermBulb{transition:fill .2s,stroke .2s}
+@media(prefers-reduced-motion:reduce){#dial *{transition:none!important}}
+
 </style>
 </head>
 <body>
 <main class="shell">
-<header class="config"><div><h1>Kraken Signature</h1><p>Seu hardware, sua assinatura.</p></div><span class="version">V1.5</span></header>
+<header class="config"><div><h1>Kraken Signature</h1><p>Seu hardware, sua assinatura.</p></div><span class="version">V1.6</span></header>
 <div class="workspace">
 <section class="dial-wrap" aria-label="Display circular Kraken">
 <svg id="dial" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monitoramento de CPU, GPU, RAM e líquido">
 <defs><linearGradient id="shine" x1="-100%" x2="0%">
 <stop offset="0" stop-color="#d6d6d6"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d6d6d6"/>
-<animate attributeName="x1" values="-100%; 100%; 100%" keyTimes="0; .42; 1" dur="5s" repeatCount="indefinite"/>
-<animate attributeName="x2" values="0%; 210%; 210%" keyTimes="0; .42; 1" dur="5s" repeatCount="indefinite"/>
-</linearGradient></defs>
+</linearGradient>
+<clipPath id="signatureReveal" clipPathUnits="userSpaceOnUse"><rect id="signatureRevealRect" x="0" y="0" width="360" height="95"/></clipPath>
+</defs>
 <circle cx="180" cy="180" r="179" fill="#000"/>
-<text id="signature" x="180" y="67" font-size="37" text-anchor="middle" font-family="cursive" font-style="italic" fill="url(#shine)">Signature</text>
+<text id="signature" x="180" y="67" font-size="37" text-anchor="middle" font-family="cursive" font-style="italic" fill="#fff">Signature</text>
 <g font-family="Arial, Helvetica, sans-serif" fill="#fff" text-anchor="middle">
-<text x="112" y="109" font-size="13" letter-spacing="2.3" font-weight="600">CPU</text>
-<text x="248" y="109" font-size="13" letter-spacing="2.3" font-weight="600">GPU</text>
+<text x="112" y="109" font-size="18" letter-spacing="1.8" font-weight="700">CPU</text>
+<text x="248" y="109" font-size="18" letter-spacing="1.8" font-weight="700">GPU</text>
 <text id="cpuTemp" x="115" y="160" font-size="48" font-weight="600">—</text>
 <text id="gpuTemp" x="245" y="160" font-size="48" font-weight="600">—</text>
-<text id="cpuModel" x="112" y="184" font-size="11.5" font-weight="600" textLength="115" lengthAdjust="spacingAndGlyphs">RYZEN 7 9800X3D</text>
-<text id="gpuModel" x="248" y="184" font-size="11.5" font-weight="600" textLength="115" lengthAdjust="spacingAndGlyphs">GEFORCE RTX 5080</text>
+<text id="cpuModel" x="112" y="184" font-size="13" font-weight="600">R7 9800X3D</text>
+<text id="gpuModel" x="248" y="184" font-size="13" font-weight="600">RTX 5080</text>
 <rect x="67" y="199" width="90" height="5" rx="2.5" fill="#323232"/>
 <rect x="203" y="199" width="90" height="5" rx="2.5" fill="#323232"/>
 <rect id="cpuLoadBar" x="67" y="199" width="0" height="5" rx="2.5" fill="#fff"/>
@@ -90,18 +114,45 @@ details{color:#b4b7bd;font-size:13px}summary{cursor:pointer;color:#d3d6da}pre{wh
 </g>
 </svg>
 <div class="preview-note"><span class="preview-dot" id="previewDot"></span><span id="previewLabel">Prévia · dados simulados</span></div>
+<details class="simulation config" id="simulation">
+<summary>Simular temperaturas</summary>
+<label for="simCpu">CPU <output id="simCpuValue">42°C</output></label><input id="simCpu" type="range" min="20" max="110" value="42">
+<label for="simGpu">GPU <output id="simGpuValue">31°C</output></label><input id="simGpu" type="range" min="20" max="110" value="31">
+<label for="simLiquid">LIQUID <output id="simLiquidValue">29°C</output></label><input id="simLiquid" type="range" min="15" max="70" value="29">
+<p class="tiny">Apenas para a prévia sem conexão com o CAM.</p>
+</details>
 </section>
 <section class="panel config">
 <h2>Personalização</h2>
 <form id="settings">
 <label for="name">Assinatura</label><input id="name" maxlength="24" placeholder="Digite seu nome" autocomplete="off">
 <label for="signatureStyle">Fonte da assinatura</label><select id="signatureStyle"><optgroup label="Novos estilos"><option value="elegant">Assinatura elegante</option><option value="executive">Executiva</option><option value="tech">Tecnológica</option><option value="sportBold">Esportiva Bold</option><option value="minimal">Minimalista</option></optgroup><optgroup label="Estilos anteriores"><option value="prototype">Assinatura</option><option value="futuristic">Futurista</option><option value="italic">Premium</option><option value="sport">Esportiva</option><option value="classic">Caligrafia clássica</option><option value="handwritten">Manuscrita (V1.0)</option></optgroup></select>
-<label for="cpuName">Processador</label><input id="cpuName" maxlength="25" value="RYZEN 7 9800X3D">
-<label for="gpuName">Placa de vídeo</label><input id="gpuName" maxlength="25" value="GEFORCE RTX 5080">
+<label for="cpuName">Processador</label><input id="cpuName" maxlength="25" value="R7 9800X3D">
+<label for="gpuName">Placa de vídeo</label><input id="gpuName" maxlength="25" value="RTX 5080">
 <label for="ramCapacity">Capacidade da RAM (GB)</label><input id="ramCapacity" type="number" min="1" max="2048" step="1" placeholder="Automático (CAM)">
 <p class="tiny">Deixe vazio para usar a capacidade reportada pelo CAM. A RAM utilizada continua sendo medida em tempo real.</p>
-<div class="columns"><div><label for="cpuLimit">Alerta CPU (°C)</label><input id="cpuLimit" type="number" min="40" max="100" step="1" value="85"></div><div><label for="gpuLimit">Alerta GPU (°C)</label><input id="gpuLimit" type="number" min="40" max="100" step="1" value="85"></div></div>
-<p class="tiny">Limites visuais; não alteram a refrigeração do computador.</p>
+<hr class="rule">
+<h3 class="section-title">Signature Animation</h3>
+<label class="toggle" for="animationEnabled"><input id="animationEnabled" type="checkbox" checked> Ativar animação periódica</label>
+<label for="animationEffect">Efeito</label>
+<select id="animationEffect"><option value="shine">Light Sweep</option><option value="fade">Smooth Fade</option><option value="write">Signature Reveal</option><option value="glow">Premium Glow</option><option value="random">Random Effects</option></select>
+<div class="columns"><div><label for="animationInterval">Intervalo</label><select id="animationInterval"><option value="5">5 segundos</option><option value="10">10 segundos</option><option value="15">15 segundos</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="120">2 minutos</option><option value="300">5 minutos</option></select></div>
+<div><label for="animationDuration">Duração</label><select id="animationDuration"><option value="1">1 segundo</option><option value="2">2 segundos</option><option value="3">3 segundos</option><option value="4">4 segundos</option></select></div></div>
+<button class="secondary" type="button" id="testAnimation">Testar animação agora</button>
+<p class="tiny" id="animationStatus" aria-live="polite"></p>
+<hr class="rule">
+<h3 class="section-title">Dynamic Colors</h3>
+<label class="toggle" for="dynamicColors"><input id="dynamicColors" type="checkbox" checked> Ativar cores nas temperaturas</label>
+<p class="tiny">Branco abaixo do amarelo. Cada faixa começa no valor indicado (°C).</p>
+<div class="thermal-grid" aria-label="Faixas de temperatura em graus Celsius">
+<span></span><span class="head yellow">Amarelo</span><span class="head orange">Laranja</span><span class="head red">Vermelho</span>
+<span class="rowname">CPU</span><input id="cpuYellow" aria-label="CPU: início da faixa amarela (°C)" type="number" min="1" max="100" step="1" required value="70"><input id="cpuOrange" aria-label="CPU: início da faixa laranja (°C)" type="number" min="1" max="100" step="1" required value="80"><input id="cpuRed" aria-label="CPU: início da faixa vermelha (°C)" type="number" min="1" max="100" step="1" required value="90">
+<span class="rowname">GPU</span><input id="gpuYellow" aria-label="GPU: início da faixa amarela (°C)" type="number" min="1" max="100" step="1" required value="65"><input id="gpuOrange" aria-label="GPU: início da faixa laranja (°C)" type="number" min="1" max="100" step="1" required value="75"><input id="gpuRed" aria-label="GPU: início da faixa vermelha (°C)" type="number" min="1" max="100" step="1" required value="82">
+<span class="rowname">LIQUID</span><input id="liquidYellow" aria-label="LIQUID: início da faixa amarela (°C)" type="number" min="1" max="100" step="1" required value="35"><input id="liquidOrange" aria-label="LIQUID: início da faixa laranja (°C)" type="number" min="1" max="100" step="1" required value="40"><input id="liquidRed" aria-label="LIQUID: início da faixa vermelha (°C)" type="number" min="1" max="100" step="1" required value="45">
+</div>
+<p id="thermalError" role="status"></p>
+<button class="secondary" type="button" id="resetThermal">Restaurar faixas padrão</button>
+<p class="tiny">Limites apenas visuais, não alteram a refrigeração. Com as cores desativadas, o termômetro ainda pode indicar o alerta vermelho.</p>
 <button class="save" type="submit">Salvar no Kraken</button>
 <div id="feedback" aria-live="polite"></div>
 </form>
@@ -112,6 +163,6 @@ details{color:#b4b7bd;font-size:13px}summary{cursor:pointer;color:#d3d6da}pre{wh
 </section>
 </div>
 </main>
-<script src="./monitor.js?v=1.5"></script>
+<script src="./monitor.js?v=1.6"></script>
 </body>
 </html>
